@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="Diego Cervantes">
     <title>VaNime - Búsqueda</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,7 +45,7 @@
           <ul class="dropdown-menu">
             <li><a class="dropdown-item" href="perfil.html">Mi cuenta</a></li>
             <li><a class="dropdown-item" href="#">Idioma</a></li>
-            <li><a class="dropdown-item" href="index.html">Cerrar sesión</a></li>
+            <li><a class="dropdown-item" href="#" onclick="cerrarSesion()">Cerrar sesión</a></li>
 
           </ul>
         </li>
@@ -56,6 +55,7 @@
         <input class="form-control rounded-3" type="search" name="q" placeholder="Ingresa títulos o géneros" aria-label="Buscar">
         <button type="submit" class="nav-icon" aria-label="Buscar"><i class="bi bi-search"></i></button>
       </form>
+      <span id="infoUsuario" class="navbar-text ms-3"></span>
     </div>
   </div>
 </nav>
@@ -72,32 +72,7 @@
     </div>
  
     <section id="popular" class="container-fluid px-4 pb-5">
-      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-4">
-        <div class="col" data-titulo="Attack on Titan" data-generos="accion drama suspenso"><a href="serie.html"><img src="images/attackOnTitan.jpg" class="img-fluid portada" alt="Attack on Titan"></a></div>
-        <div class="col" data-titulo="Bleach" data-generos="accion fantasia"><a href="serie.html"><img src="images/bleach.jpg" class="img-fluid portada" alt="Bleach"></a></div>
-        <div class="col" data-titulo="Classroom of the Elite" data-generos="suspenso drama"><a href="serie.html"><img src="images/classroomOfTheElite.jpg" class="img-fluid portada" alt="Classroom of the Elite"></a></div>
-        <div class="col" data-titulo="Dan Da Dan" data-generos="accion comedia fantasia"><a href="serie.html"><img src="images/danDaDan.jpg" class="img-fluid portada" alt="Dan Da Dan"></a></div>
-        <div class="col" data-titulo="Demon Slayer" data-generos="accion fantasia"><a href="serie.html"><img src="images/demonSlayer.jpg" class="img-fluid portada" alt="Demon Slayer"></a></div>
-        <div class="col" data-titulo="Frieren" data-generos="fantasia aventura"><a href="serie.html"><img src="images/frieren.jpg" class="img-fluid portada" alt="Frieren"></a></div>
-        <div class="col" data-titulo="Mob Psycho 100" data-generos="accion comedia"><a href="serie.html"><img src="images/mobPsycho.jpg" class="img-fluid portada" alt="Mob Psycho 100"></a></div>
-        <div class="col" data-titulo="Sakamoto Days" data-generos="accion comedia"><a href="serie.html"><img src="images/sakamotoDays.jpg" class="img-fluid portada" alt="Sakamoto Days"></a></div>
-        <div class="col" data-titulo="Solo Leveling" data-generos="accion fantasia"><a href="serie.html"><img src="images/soloLeveling.jpg" class="img-fluid portada" alt="Solo Leveling"></a></div>
-        <div class="col" data-titulo="Witch Hat Atelier" data-generos="fantasia"><a href="serie.html"><img src="images/witchHatAtelier.jpg" class="img-fluid portada" alt="Witch Hat Atelier"></a></div>
-        <div class="col" data-titulo="Las 100 novias" data-generos="romance comedia"><a href="serie.html"><img src="images/100Novias.jpg" class="img-fluid portada" alt="Las 100 novias"></a></div>
-        <div class="col" data-titulo="Jujutsu Kaisen" data-generos="accion fantasia suspenso"><a href="serie.html"><img src="images/jujutsuKaisen.jpg" class="img-fluid portada" alt="Jujutsu Kaisen"></a></div>
-        <div class="col" data-titulo="My Hero Academia" data-generos="accion"><a href="serie.html"><img src="images/myheroAcademia.jpg" class="img-fluid portada" alt="My Hero Academia"></a></div>
-        <div class="col" data-titulo="Los siete pecados capitales" data-generos="accion fantasia aventura"><a href="serie.html"><img src="images/sietePecados.jpg" class="img-fluid portada" alt="Los siete pecados capitales"></a></div>
-        <div class="col" data-titulo="Attack on Titan" data-generos="accion drama suspenso"><a href="serie.html"><img src="images/attackOnTitan.jpg" class="img-fluid portada" alt="Attack on Titan"></a></div>
-        <div class="col" data-titulo="Bleach" data-generos="accion fantasia"><a href="serie.html"><img src="images/bleach.jpg" class="img-fluid portada" alt="Bleach"></a></div>
-        <div class="col" data-titulo="Classroom of the Elite" data-generos="suspenso drama"><a href="serie.html"><img src="images/classroomOfTheElite.jpg" class="img-fluid portada" alt="Classroom of the Elite"></a></div>
-        <div class="col" data-titulo="Dan Da Dan" data-generos="accion comedia fantasia"><a href="serie.html"><img src="images/danDaDan.jpg" class="img-fluid portada" alt="Dan Da Dan"></a></div>
-        <div class="col" data-titulo="Demon Slayer" data-generos="accion fantasia"><a href="serie.html"><img src="images/demonSlayer.jpg" class="img-fluid portada" alt="Demon Slayer"></a></div>
-        <div class="col" data-titulo="Frieren" data-generos="fantasia aventura"><a href="serie.html"><img src="images/frieren.jpg" class="img-fluid portada" alt="Frieren"></a></div>
-        <div class="col" data-titulo="Mob Psycho 100" data-generos="accion comedia"><a href="serie.html"><img src="images/mobPsycho.jpg" class="img-fluid portada" alt="Mob Psycho 100"></a></div>
-        <div class="col" data-titulo="Sakamoto Days" data-generos="accion comedia"><a href="serie.html"><img src="images/sakamotoDays.jpg" class="img-fluid portada" alt="Sakamoto Days"></a></div>
-        <div class="col" data-titulo="Solo Leveling" data-generos="accion fantasia"><a href="serie.html"><img src="images/soloLeveling.jpg" class="img-fluid portada" alt="Solo Leveling"></a></div>
-        <div class="col" data-titulo="Witch Hat Atelier" data-generos="fantasia"><a href="serie.html"><img src="images/witchHatAtelier.jpg" class="img-fluid portada" alt="Witch Hat Atelier"></a></div>
-      </div>
+      <div id="listaSeries" class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-4"></div>
     </section>
     <p id="sinResultados" class="text-center generos d-none pb-5">No se encontraron series con esa búsqueda.</p>
   </main>
@@ -109,23 +84,22 @@
   <div class="container text-center text-white">
     <p>2026 &copy Zavala Ortiz Ricardo Alberto</p>
     <div class="d-flex justify-content-center gap-4">
-      <a href="#" class="fs-4">
+      <a href="#" class="fs-4" aria-label="Facebook">
         <i class="bi bi-facebook"></i>
       </a>
-      <a href="#" class="fs-4">
+      <a href="#" class="fs-4" aria-label="Instagram">
         <i class="bi bi-instagram"></i>
       </a>
-      <a href="#" class="fs-4">
+      <a href="#" class="fs-4" aria-label="YouTube">
         <i class="bi bi-youtube"></i>
       </a>
-      <a href="#" class="fs-4">
+      <a href="#" class="fs-4" aria-label="TikTok">
         <i class="bi bi-tiktok"></i>
       </a>
     </div>
   </div>
   </footer>
 <script src="js/app.js"></script>
-  <script src="js/app.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => { verificarAcceso(); });
   </script>
