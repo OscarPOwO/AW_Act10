@@ -46,7 +46,7 @@
           <ul class="dropdown-menu">
             <li><a class="dropdown-item" href="perfil.html">Mi cuenta</a></li>
             <li><a class="dropdown-item" href="#">Idioma</a></li>
-            <li><a href="#" onclick="cerrarSesion()"class="dropdown-item" href="index.html" >Cerrar sesión</a>
+            <li><a class="dropdown-item" href="#" onclick="cerrarSesion()">Cerrar sesión</a></li>
           </ul>
         </li>
       </ul>
@@ -55,6 +55,7 @@
         <input class="form-control rounded-3" type="search" name="q" placeholder="Ingresa títulos o géneros" aria-label="Buscar">
         <button type="submit" class="nav-icon" aria-label="Buscar"><i class="bi bi-search"></i></button>
       </form>
+      <span id="infoUsuario" class="navbar-text ms-3"></span>
     </div>
   </div>
 </nav>
@@ -123,6 +124,18 @@
               <span class="nota">7/10</span>
               <p>Viendo este anime me di cuenta de que la lógica es una prisión mental. Naoya no es un protagonista, es una fuerza de la naturaleza que desafía las leyes de la monogamia con el poder de la honestidad termonuclear.</p>
             </div>
+            <div id="comentariosGuardados"></div>
+
+            <p id="avisoLector" class="d-none">Tu rol de Lector solo puede leer los comentarios.</p>
+            <form id="formComentario" class="mt-3">
+              <h3 class="subtitulo">Agregar comentario:</h3>
+              <textarea id="textoComentario" class="form-control mb-2" rows="2" placeholder="Escribe tu comentario" aria-label="Comentario"></textarea>
+              <select id="notaComentario" class="form-select mb-2" aria-label="Nota">
+                <option>10</option><option>9</option><option>8</option><option>7</option><option>6</option>
+                <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+              </select>
+              <button type="submit" class="btn btn-comenzar">Comentar</button>
+            </form>
           </div>
         </div>
 
@@ -147,16 +160,16 @@
   <div class="container text-center text-white">
     <p>2026 &copy Diego Cervantes</p>
     <div class="d-flex justify-content-center gap-4">
-      <a href="#" class="fs-4">
+      <a href="#" class="fs-4" aria-label="Facebook">
         <i class="bi bi-facebook"></i>
       </a>
-      <a href="#" class="fs-4">
+      <a href="#" class="fs-4" aria-label="Instagram">
         <i class="bi bi-instagram"></i>
       </a>
-      <a href="#" class="fs-4">
+      <a href="#" class="fs-4" aria-label="YouTube">
         <i class="bi bi-youtube"></i>
       </a>
-      <a href="#" class="fs-4">
+      <a href="#" class="fs-4" aria-label="TikTok">
         <i class="bi bi-tiktok"></i>
       </a>
     </div>
@@ -164,6 +177,7 @@
   </footer>
     
   <script src="js/app.js"></script>
+  <script src="js/serie.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => { verificarAcceso(); });
   </script>
