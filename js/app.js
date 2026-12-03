@@ -4,21 +4,41 @@ const BaseUsuarios=[
     {user:'lector' , pass:'123', rol:'Lector', url:'inicio.html'}
 ];
 
-//funcion para prevenir reload
+function obtenerSesion() {
+    try {
+        return JSON.parse(sessionStorage.getItem('sesionActiva'));
+    } catch (e) {
+        return null;
+    }
+}
+
+function obtenerRegistrados() {
+    try {
+        return JSON.parse(localStorage.getItem('usuariosRegistrados')) || [];
+    } catch (e) {
+        return [];
+    }
+}
+
 function iniciarSesion(e){
     e.preventDefault();
 
     const InputUser = document.getElementById('inputUser').value.trim();
     const InputPass = document.getElementById('inputPass').value;
 
-    const UsuarioAutenticado = BaseUsuarios.find(
+    let UsuarioAutenticado = BaseUsuarios.find(
         u=>u.user ===InputUser && u.pass===InputPass
     );
+    if(!UsuarioAutenticado){
+        UsuarioAutenticado = obtenerRegistrados().find(
+            u=>u.user ===InputUser && u.pass===InputPass
+        );
+    }
 
     if(UsuarioAutenticado){
-        const Sesion = {user:UsuarioAutenticado.user, rol:UsuarioAutenticado.rol, url:UsuarioAutenticado.url};
+        const Sesion = {user:UsuarioAutenticado.user, rol:UsuarioAutenticado.rol};
         sessionStorage.setItem('sesionActiva', JSON.stringify(Sesion));
-        window.location.href=UsuarioAutenticado.url;
+        window.location.href='inicio.html';
     } else{
         alert("Usuario o contraseña incorrectos.");
     }
@@ -34,23 +54,23 @@ function cerrarSesion() {
 
 //saltar login si ya autenticado
 function saltarLoginSiAutenticado() {
-    const Sesion = JSON.parse(sessionStorage.getItem('sesionActiva'));
+    const Sesion = obtenerSesion();
     if (Sesion) {
         alert(`Ya tienes una sesión iniciada como ${Sesion.user} (${Sesion.rol})`);
-        window.location.href = Sesion.url;
+        window.location.href = 'inicio.html';
     }
 }
 
 // Verificar acceso
 function verificarAcceso(rolRequerido) {
-    const Sesion = JSON.parse(sessionStorage.getItem('sesionActiva'));
+    const Sesion = obtenerSesion();
 
     if (!Sesion) {
         alert("Debes iniciar sesión primero.");
         window.location.href = "index.html";
     } else if (rolRequerido && Sesion.rol !== rolRequerido) {
         alert(`Acceso denegado. Tu rol de ${Sesion.rol} no tiene permiso para ver esta página.`);
-        window.location.href = Sesion.url;
+        window.location.href = 'inicio.html';
     } else {
         const InfoUsuario = document.getElementById('infoUsuario');
         if (InfoUsuario) {
