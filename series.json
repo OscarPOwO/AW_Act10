@@ -1,0 +1,72 @@
+[
+  {
+    "titulo": "Attack on Titan",
+    "generos": "accion drama suspenso",
+    "imagen": "attackOnTitan.jpg"
+  },
+  {
+    "titulo": "Bleach",
+    "generos": "accion fantasia",
+    "imagen": "bleach.jpg"
+  },
+  {
+    "titulo": "Classroom of the Elite",
+    "generos": "suspenso drama",
+    "imagen": "classroomOfTheElite.jpg"
+  },
+  {
+    "titulo": "Dan Da Dan",
+    "generos": "accion comedia fantasia",
+    "imagen": "danDaDan.jpg"
+  },
+  {
+    "titulo": "Demon Slayer",
+    "generos": "accion fantasia",
+    "imagen": "demonSlayer.jpg"
+  },
+  {
+    "titulo": "Frieren",
+    "generos": "fantasia aventura",
+    "imagen": "frieren.jpg"
+  },
+  {
+    "titulo": "Mob Psycho 100",
+    "generos": "accion comedia",
+    "imagen": "mobPsycho.jpg"
+  },
+  {
+    "titulo": "Sakamoto Days",
+    "generos": "accion comedia",
+    "imagen": "sakamotoDays.jpg"
+  },
+  {
+    "titulo": "Solo Leveling",
+    "generos": "accion fantasia",
+    "imagen": "soloLeveling.jpg"
+  },
+  {
+    "titulo": "Witch Hat Atelier",
+    "generos": "fantasia",
+    "imagen": "witchHatAtelier.jpg"
+  },
+  {
+    "titulo": "Las 100 novias",
+    "generos": "romance comedia",
+    "imagen": "100Novias.jpg"
+  },
+  {
+    "titulo": "Jujutsu Kaisen",
+    "generos": "accion fantasia suspenso",
+    "imagen": "jujutsuKaisen.jpg"
+  },
+  {
+    "titulo": "My Hero Academia",
+    "generos": "accion",
+    "imagen": "myheroAcademia.jpg"
+  },
+  {
+    "titulo": "Los siete pecados capitales",
+    "generos": "accion fantasia aventura",
+    "imagen": "sietePecados.jpg"
+  }
+]
